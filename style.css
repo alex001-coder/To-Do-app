@@ -1,0 +1,550 @@
+/* ============================================================
+   TASKLY — style.css
+   Design tokens → Reset → Layout → Components → Animations
+   ============================================================ */
+
+/* ── 1. DESIGN TOKENS (CSS custom properties) ───────────── */
+:root {
+  /* Palette */
+  --clr-bg:          #f5f5fa;       /* off-white canvas */
+  --clr-surface:     #ffffff;       /* card surface */
+  --clr-border:      #e4e4ef;       /* subtle divider */
+  --clr-accent:      #6366f1;       /* indigo — primary action */
+  --clr-accent-hover:#4f52d6;
+  --clr-accent-soft: #eef0fe;       /* tinted bg for pills */
+  --clr-success:     #22c55e;       /* completion green */
+  --clr-danger:      #ef4444;       /* delete red */
+  --clr-text-primary:#1e1e2e;
+  --clr-text-muted:  #7d7d99;
+  --clr-text-done:   #a0a0bb;
+
+  /* Typography */
+  --font-ui:   'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Spacing */
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+
+  /* Radii */
+  --radius-sm:  8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 24px rgba(99,102,241,.08), 0 1px 4px rgba(0,0,0,.04);
+  --shadow-btn:  0 2px 8px rgba(99,102,241,.30);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(.22,.68,0,1.2);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+
+  /* Progress ring geometry (r=23, circumference ≈ 144.5) */
+  --ring-circ: 144.513;
+}
+
+/* ── 2. RESET & BASE ─────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-ui);
+  background: var(--clr-bg);
+  color: var(--clr-text-primary);
+  min-height: 100dvh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: var(--space-xl) var(--space-md);
+}
+
+ul { list-style: none; }
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input {
+  font-family: inherit;
+  border: none;
+  outline: none;
+  background: none;
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ── 3. APP WRAPPER ──────────────────────────────────────── */
+.app-wrapper {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* ── 4. HEADER ───────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-xs);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.brand-icon {
+  font-size: 1.4rem;
+  color: var(--clr-accent);
+  line-height: 1;
+}
+
+.brand-name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  color: var(--clr-text-primary);
+}
+
+/* Progress ring */
+.progress-ring-wrap {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+.progress-ring {
+  transform: rotate(-90deg); /* start arc from 12 o'clock */
+}
+
+.ring-track {
+  fill: none;
+  stroke: var(--clr-border);
+  stroke-width: 4;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--clr-accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: var(--ring-circ);
+  stroke-dashoffset: var(--ring-circ); /* 0% filled by default */
+  transition: stroke-dashoffset var(--dur-base) var(--ease-out),
+              stroke var(--dur-fast) ease;
+}
+
+/* Ring label overlay */
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.ring-count {
+  font-family: var(--font-mono);
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--clr-text-primary);
+}
+
+.ring-sub {
+  font-size: .55rem;
+  font-weight: 500;
+  color: var(--clr-text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* ── 5. MAIN CARD ────────────────────────────────────────── */
+.app-card {
+  background: var(--clr-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  border: 1px solid var(--clr-border);
+}
+
+/* ── 6. INPUT SECTION ────────────────────────────────────── */
+.input-section {
+  padding: var(--space-lg);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--clr-bg);
+  border: 1.5px solid var(--clr-border);
+  border-radius: var(--radius-pill);
+  padding: var(--space-sm) var(--space-sm) var(--space-sm) var(--space-md);
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+}
+
+.input-row:focus-within {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 0 3px rgba(99,102,241,.12);
+}
+
+.task-input {
+  flex: 1;
+  font-size: 1rem;
+  color: var(--clr-text-primary);
+  line-height: 1.5;
+}
+
+.task-input::placeholder {
+  color: var(--clr-text-muted);
+}
+
+/* Add button */
+.add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-pill);
+  background: var(--clr-accent);
+  color: #fff;
+  flex-shrink: 0;
+  transition: background var(--dur-fast) ease,
+              box-shadow var(--dur-fast) ease,
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.add-btn:hover {
+  background: var(--clr-accent-hover);
+  box-shadow: var(--shadow-btn);
+  transform: scale(1.08);
+}
+
+.add-btn:active {
+  transform: scale(.95);
+}
+
+/* ── 7. FILTER BAR ───────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-lg);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.filter-btn {
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  font-size: .825rem;
+  font-weight: 500;
+  color: var(--clr-text-muted);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.filter-btn:hover {
+  background: var(--clr-bg);
+  color: var(--clr-text-primary);
+}
+
+.filter-btn.active {
+  background: var(--clr-accent-soft);
+  color: var(--clr-accent);
+  font-weight: 600;
+}
+
+/* ── 8. TASK LIST ────────────────────────────────────────── */
+.task-section {
+  min-height: 120px;
+}
+
+.task-list {
+  padding: var(--space-sm) 0;
+}
+
+/* ── 9. TASK ITEM ────────────────────────────────────────── */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 10px var(--space-lg);
+  border-bottom: 1px solid var(--clr-border);
+  transition: background var(--dur-fast) ease;
+
+  /* Entry animation */
+  animation: slideIn var(--dur-base) var(--ease-out) both;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item:hover {
+  background: var(--clr-bg);
+}
+
+/* Custom checkbox */
+.task-check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border: 2px solid var(--clr-border);
+  border-radius: 50%;
+  cursor: pointer;
+  position: relative;
+  transition: border-color var(--dur-fast) ease,
+              background var(--dur-fast) ease;
+  flex-shrink: 0;
+}
+
+.task-check:hover {
+  border-color: var(--clr-accent);
+}
+
+.task-check:checked {
+  background: var(--clr-success);
+  border-color: var(--clr-success);
+}
+
+/* Checkmark via pseudo-element */
+.task-check:checked::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E") center/10px no-repeat;
+}
+
+/* Task label (display mode) */
+.task-label {
+  flex: 1;
+  font-size: .95rem;
+  line-height: 1.5;
+  color: var(--clr-text-primary);
+  word-break: break-word;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease;
+}
+
+/* Completed state */
+.task-item.completed .task-label {
+  color: var(--clr-text-done);
+  text-decoration: line-through;
+  text-decoration-color: var(--clr-text-done);
+}
+
+/* Inline edit input */
+.task-edit-input {
+  flex: 1;
+  font-size: .95rem;
+  font-family: var(--font-ui);
+  color: var(--clr-text-primary);
+  border-bottom: 2px solid var(--clr-accent);
+  padding: 2px 0;
+  background: transparent;
+  display: none; /* shown via JS */
+}
+
+/* Action buttons (edit / delete) */
+.task-actions {
+  display: flex;
+  gap: var(--space-xs);
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+  flex-shrink: 0;
+}
+
+.task-item:hover .task-actions,
+.task-item:focus-within .task-actions {
+  opacity: 1;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-sm);
+  color: var(--clr-text-muted);
+  transition: background var(--dur-fast) ease,
+              color var(--dur-fast) ease,
+              transform var(--dur-fast) var(--ease-out);
+}
+
+.icon-btn:hover {
+  transform: scale(1.12);
+}
+
+.edit-btn:hover {
+  background: var(--clr-accent-soft);
+  color: var(--clr-accent);
+}
+
+.delete-btn:hover {
+  background: #fef2f2;
+  color: var(--clr-danger);
+}
+
+/* ── 10. EMPTY STATE ─────────────────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-xl) var(--space-lg);
+  animation: fadeIn var(--dur-base) ease both;
+}
+
+.empty-illustration {
+  margin-bottom: var(--space-sm);
+}
+
+.empty-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--clr-text-primary);
+}
+
+.empty-sub {
+  font-size: .875rem;
+  color: var(--clr-text-muted);
+  text-align: center;
+  max-width: 240px;
+}
+
+/* ── 11. FOOTER ──────────────────────────────────────────── */
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  border-top: 1px solid var(--clr-border);
+  background: var(--clr-bg);
+}
+
+.footer-count {
+  font-size: .825rem;
+  font-weight: 500;
+  font-family: var(--font-mono);
+  color: var(--clr-text-muted);
+}
+
+.clear-btn {
+  font-size: .825rem;
+  font-weight: 500;
+  color: var(--clr-text-muted);
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  transition: background var(--dur-fast) ease,
+              color var(--dur-fast) ease;
+}
+
+.clear-btn:hover {
+  background: #fef2f2;
+  color: var(--clr-danger);
+}
+
+/* ── 12. ATTRIBUTION ─────────────────────────────────────── */
+.attribution {
+  text-align: center;
+  font-size: .75rem;
+  color: var(--clr-text-muted);
+  padding: var(--space-xs) 0;
+  letter-spacing: .04em;
+}
+
+/* ── 13. ANIMATIONS ──────────────────────────────────────── */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Exit animation class — added by JS before removal */
+.task-item.removing {
+  animation: slideOut var(--dur-base) var(--ease-out) forwards;
+}
+
+@keyframes slideOut {
+  to {
+    opacity: 0;
+    transform: translateX(18px);
+    max-height: 0;
+    padding-block: 0;
+    border-color: transparent;
+  }
+}
+
+/* ── 14. RESPONSIVE ──────────────────────────────────────── */
+@media (max-width: 480px) {
+  body {
+    padding: var(--space-md) var(--space-sm);
+    align-items: flex-start;
+  }
+
+  .brand-name { font-size: 1.4rem; }
+
+  .input-section { padding: var(--space-md); }
+  .filter-bar    { padding: var(--space-sm) var(--space-md); }
+  .task-item     { padding: 10px var(--space-md); }
+  .app-footer    { padding: var(--space-sm) var(--space-md); }
+
+  /* Always show actions on mobile (no hover) */
+  .task-actions { opacity: 1; }
+}
+
+/* ── 15. FOCUS VISIBLE (keyboard accessibility) ──────────── */
+:focus-visible {
+  outline: 2px solid var(--clr-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.filter-btn:focus-visible,
+.add-btn:focus-visible {
+  outline-offset: 3px;
+}

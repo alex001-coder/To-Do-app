@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A modern, responsive To-Do List application" />
+  <title>Taskly — Stay on track</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Inter for UI, JetBrains Mono for accents -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== APP WRAPPER ===== -->
+  <div class="app-wrapper">
+
+    <!-- ===== HEADER ===== -->
+    <header class="app-header">
+      <div class="header-brand">
+        <span class="brand-icon" aria-hidden="true">✦</span>
+        <h1 class="brand-name">Taskly</h1>
+      </div>
+
+      <!-- Radial progress ring + task counter -->
+      <div class="progress-ring-wrap" aria-label="Task completion progress" role="img">
+        <svg class="progress-ring" viewBox="0 0 56 56" width="56" height="56" aria-hidden="true">
+          <circle class="ring-track" cx="28" cy="28" r="23" />
+          <circle class="ring-fill" cx="28" cy="28" r="23" id="ringFill" />
+        </svg>
+        <div class="ring-label">
+          <span class="ring-count" id="ringCount">0</span>
+          <span class="ring-sub">left</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== MAIN CARD ===== -->
+    <main class="app-card" role="main">
+
+      <!-- Task input area -->
+      <section class="input-section" aria-label="Add a new task">
+        <div class="input-row">
+          <input
+            type="text"
+            id="taskInput"
+            class="task-input"
+            placeholder="What needs to be done?"
+            maxlength="200"
+            autocomplete="off"
+            aria-label="New task title"
+          />
+          <button id="addBtn" class="add-btn" aria-label="Add task">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Filter tabs -->
+      <nav class="filter-bar" aria-label="Filter tasks">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </nav>
+
+      <!-- Task list -->
+      <section class="task-section" aria-label="Task list">
+        <ul class="task-list" id="taskList" role="list">
+          <!-- Tasks injected by JS -->
+        </ul>
+
+        <!-- Empty state (shown when no tasks match filter) -->
+        <div class="empty-state" id="emptyState" aria-live="polite" hidden>
+          <div class="empty-illustration" aria-hidden="true">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="36" fill="#f0f0f5" />
+              <rect x="24" y="30" width="32" height="4" rx="2" fill="#c7c7d4"/>
+              <rect x="24" y="39" width="22" height="4" rx="2" fill="#c7c7d4"/>
+              <rect x="24" y="48" width="28" height="4" rx="2" fill="#c7c7d4"/>
+              <circle cx="58" cy="58" r="12" fill="#6366f1"/>
+              <path d="M53 58l3.5 3.5L63 54" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <p class="empty-title" id="emptyTitle">No tasks yet</p>
+          <p class="empty-sub" id="emptySub">Add your first task above to get started.</p>
+        </div>
+      </section>
+
+      <!-- Footer: task count + clear completed -->
+      <footer class="app-footer" id="appFooter" aria-label="Task summary">
+        <span class="footer-count" id="footerCount">0 tasks left</span>
+        <button class="clear-btn" id="clearBtn" aria-label="Clear all completed tasks">
+          Clear completed
+        </button>
+      </footer>
+
+    </main>
+
+    <p class="attribution">Built with HTML · CSS · JS</p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
